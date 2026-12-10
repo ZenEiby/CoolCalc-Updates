@@ -19,6 +19,68 @@
 # Behoben
 # - ...
 
+## 0.3.6 – 10.12.2026
+Neu
+- DATANORM und Preisliste automatisch aus Ordnern der Firma: Einstellungen → „Katalog“. Im DATANORM-Ordner je Shop ein Unterordner (Frigotechnik, Schiessl, Hilti …), im Preislisten-Ordner CSV-Dateien. CoolCalc erkennt neue oder geänderte Lieferungen und CSV-Dateien und liest sie ein – beim Start, alle 3 Tage, oder sofort mit „Jetzt prüfen und einlesen“. Neue Unterordner werden als neue Shops angelegt
+- Katalog als Datei exportieren und importieren: Shops, Konditionen, Kategorie-Zuordnungen, eigene Kategorien und Stichwörter, auf Wunsch mit SAP-Preisliste. Die bisherigen Daten werden vor dem Import gesichert
+- Kaltsole als eigene Leitungsart (türkis, KS-VL dunkel / KS-RL hell): Werkzeug „Kaltsole“ in der Zeichnung und „Kaltsole berechnen“ im Menü „Berechnen“. Gerechnet wird wie die Warmsole – Rohrdimension, Druckverlust, Pumpe, Material, Füllmengen
+- Verbundanlage: Haken „Kaltsole – Anschlüsse KK-VL/KK-RL“
+- Pufferspeicher mit Medium Kaltsole bekommt türkise KS-Anschlüsse: links laden vom Verbund (Volumenstrom = Summe der Verdampfer rechts), rechts entladen zu den Verdampfern
+- Verdampfer: Kühlart „Direkt (R744)“ oder „Sole (Kaltsole)“. Sole-Verdampfer haben KS-VL/KS-RL statt Flüssigkeits-/Saugleitung und den KS-Volumenstrom m³/h
+- Frostschutz-Prüfung: „Frostschutz bis“ muss mindestens 5 K unter der kältesten T0 der Sole-Verdampfer liegen, sonst Warnung im Dialog, vor dem Rechnen und im Ergebnis. Abstand unter Einstellungen → Komponenten – Standardwerte → Kaltsole
+- Pumpenstation (Warm- oder Kaltsole) im Maschinenraum: Rechtsklick → „Pumpenstation hier zeichnen“, Eintritt und Austritt in VL oder RL. Neue Seite „Pumpen“ in der Seitenleiste unter „Zeichnung & Rohrnetz“: Volumenstrom der Station aus der letzten Warm-/Kaltsoleberechnung, GZF, Einzelpumpe / parallel (jede Pumpe V̇ / n) / redundant (1 Pumpe volle Last, übrige als Reserve mit je 50 % oder 100 % von V̇), Ventile mit Name, Anzahl und Druckverlust je Stück, Zuschlag und Wirkungsgrad – daraus V̇ und Förderhöhe je Pumpe und Leistung. Die Pumpen gehen in Material und Kalkulation (Wasser/Sole). Ein Pufferspeicher ist hydraulische Weiche: jede Pumpe bekommt nur den Druckverlust ihres eigenen Kreises
+- Pumpenstation zeigt je eingebauter Pumpe ein Pumpensymbol (Reservepumpe gestrichelt); Betrieb und Anzahl schon beim Zeichnen wählbar
+- Pufferspeicher, Pumpenstation und WRG-Modul werden in der Farbe des Verbunds schraffiert, mit dem sie verbunden sind
+- Verbundanlage: „Kaltsole – Anschlüsse KK-VL/KK-RL“ lässt sich auch mit angeschlossenen Leitungen zuschalten, die Leitungsenden wandern mit
+- Leitung zeichnen: Beginnt eine Leitung an einem Anschluss einer anderen Leitungsart (z. B. Kälte-Werkzeug, Klick auf KK-VL), schaltet das Werkzeug automatisch auf diese Leitungsart um – die Leitung rastet dann auch an Pumpe, Puffer und Verdampfer ein
+- Pumpenstation überall einbauen: Rechtsklick auf eine Warm- oder Kaltsoleleitung → „Pumpenstation hier einbauen“. Die Leitung wird an EIN/AUS aufgetrennt, Medium und VL/RL kommen aus der Leitung; die Station muss nicht im Maschinenraum stehen
+- Verdampfer: Feld „KS Volumenstrom“ steht immer im Dialog (bei Direkt gesperrt), die Knöpfe bleiben sichtbar
+- Verbund als Kaltwassersatz: In den Verbund-Optionen „Bauart“ wählen. Ein Kaltwassersatz hat Gaskühler-Anschlüsse (GK-VL/GK-RL), Kaltsole-Anschlüsse (KK-VL/KK-RL) und wahlweise Warmsole über die WRG Stufe 1/2 (WS-VL/WS-RL, WS-VL2/WS-RL2)
+- Anschlüsse „Manuell“ (Verbund, WRG-Modul, Pufferspeicher, Pumpenstation) per Drag & Drop: Beim Umschalten bleiben alle Anschlüsse, wo sie sind. Anschlüsse zieht man mit der Maus entlang der gestrichelten Linien – auch angeschlossene, die Leitungsenden wandern mit und der gerade Abgang bleibt gerade. Kommt ein Anschluss zu dicht an einen anderen, bleibt er auf Mindestabstand – erst über den anderen hinweg springt er auf dessen andere Seite. Der Menüpunkt „Anschluss setzen“ entfällt
+- Gaskühler und Enthitzer: Anschlüsse wie bei der Verbundanlage „Automatisch“ oder „Manuell“ (Rechtsklick → „Anschlüsse“). Manuell zieht man die Anschlüsse (auch angeschlossene) mit der Maus an die gewünschte Stelle im Gerät
+- Projektstand in der Übersicht: Ampel, Fortschritt, was diese und nächste Woche ansteht, was überfällig ist und der nächste Meilenstein – alles aus dem Zeitplan, mit Knopf „Zeitplan öffnen“
+- Zeitplan: neue Spalten „Verantwortlich“ (direkt eintippen) und „Stand“ (Fortschritt in %, rot = überfällig, gelb = verzögert/in Arbeit, grün = erledigt). Mit ✎ vor jeder Zeile oder Klick auf „Stand“ bekommt ein Vorgang außerdem Gewerk, Meilenstein (◆) und auf Wunsch einen Fortschritt von Hand. Die Auswahllisten für Verantwortlich und Gewerk pflegt man selbst („Liste …“), neu Eingetipptes wird automatisch gemerkt. Maus über dem Vorgangsnamen zeigt Zeitraum, Verantwortlich und Fortschritt
+- Zeitplan „📌 Plan festhalten“: merkt den Ursprungsplan. Danach zeigt „Stand“ die Abweichung je Vorgang (z. B. „+2 W“), die Übersicht vergleicht das Projektende mit dem Plan
+- Zeitplan „Startet nach“: Vorgänge hängen voneinander ab (Montage nach Lieferung). Beginnt ein Vorgang zu früh, zeigt „Stand“ ⚠; „⇥ Abhängige verschieben“ schiebt ihn und alle davon abhängigen nach hinten
+- Zeitplan „📄 Bericht“: PDF (A4 quer) mit horizontalem Balkendiagramm aller Vorgänge in den Zeitplanfarben, Meilensteinen, Ursprungsplan und Heute-Linie, dazu Listen „Was steht an“, Überfällig, Meilensteine und alle Vorgänge. Für alle oder nur einen Verantwortlichen (z. B. Monteur). Termine wahlweise als Kalenderdatei (.ics) für Outlook
+- Datei › Zuletzt geöffnet zeigt die letzten 5 Projekte
+- Zeitplan: Die Spalten links (Vorgang, Verantwortlich, Stand) bleiben beim waagerechten Rollen stehen, gerollt werden nur die Kalenderwochen
+- Zeitplan: „Keine Arbeit“ per Rechtsklick auf die KW (z. B. Weihnachten/Neujahr): Spalte grau markiert, alle Termine ab dieser Woche und das Projektende rücken eine Woche nach hinten
+- Zeitplan: Die aktuelle Kalenderwoche ist immer zu sehen und dunkelblau markiert – der Zeitplan rollt beim Öffnen dorthin, auch wenn das Projekt außerhalb des angezeigten Zeitraums liegt
+- Zeitplan: Status per Taste – Maus über ein KW-Feld und P (Geplant, lila), K (Kalttermin), A (Ausführung), V (Verzögerung) oder E (Erledigt) drücken; bei markierten Feldern gilt es für alle. Klicken geht weiterhin
+- Zeitplan: Das Projektende kommt aus der Montagezeit der Kalkulation („nach Kalk.“) und zieht bei Änderungen mit. Wer das Ende selbst verstellt, hat Vorrang („manuell“). Wird der Start verschoben, rutscht das Ende mit – nach Kalkulation bzw. mit gleicher Dauer. Neuer Button „⟲ Zeit aus Kalkulation“ nimmt wieder die Kalkulation als Maßstab
+- Zeitplan: Rechtsklick auf die KW markiert die ganze Woche als „Kalttermin“ (blau) oder „Übergabe an Kunden“ (orange). Die Spalte wird hinterlegt, die Felder bleiben normal beschreibbar, verschoben wird nichts. Die Termine erscheinen auch im Bericht (Kopfzeile, Balkendiagramm, Legende), in der Kalenderdatei (.ics), im Excel-Bericht und im Projekt-PDF
+- Zeitplan: Mehrere Zeilen auf einmal ein- und ausrücken: Felder in den Zeilen markieren (Klick + Shift+Klick) und → bzw. ← drücken – die Zeilen gehören dann zum Bereich darüber
+- Zeitplan: Im KW-Kopf steht oben die KW und darunter das Datum von Montag bis Sonntag statt des Jahres
+- Zeitplan: Bereiche mit Unterpunkten bis 3 Ebenen (z. B. Anlieferung › Lieferfirma › Kühlraum). „➕ Unterpunkt“, → / ← zum Ein- und Ausrücken, ▾/▸ zum Auf- und Zuklappen, Bereiche mit Σ-Fortschritt und Sammelbalken im Bericht. Zugeklappte Bereiche werden beim Weitergeben (Bericht, Kalender, Projekt-PDF, Excel) ganz weggelassen
+- Beim Öffnen eines Projekts weist CoolCalc auf überfällige Vorgänge und einen Meilenstein in den nächsten 2 Wochen hin
+- Zeichnung: Die Bereiche „Räume“ (links) und „Aktiver Raum“ (rechts) lassen sich mit dem kleinen Pfeil im Kopf des Bereichs zuklappen; zugeklappt steht der Pfeil oben neben der Zeichenfläche und klappt den Bereich wieder auf – mehr Platz zum Zeichnen
+
+Geändert
+- Einstellungen: neue Seite „Katalog“ zwischen „Stammdaten“ und „Darstellung“
+- Anleitungen „Shops & Lieferanten“ (Abschnitt 8), „Preisliste anpassen“ und „Kalkulation“ ergänzt
+- Rohrmaterial für Warm- und Kaltsole: Kupfer, Edelstahl (VA, mit echten Pressrohr-Innendurchmessern) oder COOL-FIT 2.0/4.0
+- Kaltsole wird mit Kälte-Isolierung AF4 und Isolierschellen M ins Material übernommen
+- DXF: eigene Layer CC_ROHR_KS_VL und CC_ROHR_KS_RL
+- Farben der Verbundanlagen 1–5 besser unterscheidbar: Bisher waren z. B. die Flüssigkeitsleitungen von Verbund 1, 3 und 5 alle grün und das Heißgas von Verbund 2 und 5 beide orange. Jetzt hat jede Leitungsart je Verbund einen eigenen Farbton (Saug: Blau, Violett, Braun, Rosa, Blaugrau – Flüssigkeit: Grün, Gelbgrün, Gold, Himmelblau, Lila – Heißgas: Rot, Orange, Grau/Schwarz, Braun, Pink). Die Schraffur zugewiesener Verdampfer und Gaskühler ist jetzt Blau, Orange, Grün, Lila, Anthrazit statt Blau, Orange, Petrol, Magenta, Braun. Ältere Projekte werden beim Öffnen automatisch auf die neuen Farben umgestellt
+- Kalkulation schmaler: Spalten kompakter und weniger Rand, die Tabellen passen neben die Seitenleiste meist ohne Querscrollen (ca. 260 Bildpunkte weniger breit)
+- Plan-PDFs in der Zeichnung werden mit pypdfium2 angezeigt und mit reportlab/pypdf exportiert; PyMuPDF ist nicht mehr enthalten (Lizenz passt nicht zum Verkauf). Bedienung und Ergebnis bleiben gleich
+- Lange Rechtsklick-Menüs rollen mit dem Mausrad auch über den Einträgen, nicht nur auf dem Rollbalken
+- Zeitplan: Ein geleertes Feld ist wieder ganz leer – der Strich „┄“ für ehemals geplante Wochen entfällt
+
+Behoben
+- Kaltsole-/Warmsole-Speicher: Läuft eine Leitung vom Speicher schräg über den Anschluss der anderen Seite, galt das als T-Stück – Lade- und Entladekreis flossen zusammen, die Leitungen zum Verbund und zur Pumpe wurden nicht berechnet. Ein Leitungsende an einem Anschluss ist jetzt nie ein Abzweig
+- Seite „Pumpen“: Jede Station zeigt die Werte der Berechnung ihres Mediums (Warmsole- oder Kaltsoleberechnung). Bisher konnte ein leerer Warmsole-Eintrag die Werte einer Kaltsole-Pumpe verdrängen. Stationsliste nur so hoch wie nötig, Ventilliste größer
+- Tooltips (z. B. links im Zeitplan bei Vorgang und Stand) blieben manchmal stehen, wenn die Maus weg war. Sie schließen jetzt zuverlässig – auch nach Rollen, Zuklappen, Klick oder Tippen
+- Zeitplan: Nach dem Neuaufbau des Plans (z. B. „Keine Arbeit“) konnte ein Fehler „missing 1 required positional argument“ erscheinen oder ein Feld ungewollt markiert, kopiert oder eingefügt werden – ein Tooltip-Zeitgeber des alten Feldes lief weiter. Er wird jetzt beim Entfernen des Feldes angehalten
+- Zeitplan: Wurde ein Feld für Jahr, KW oder Puffer leer gemacht und verlassen, war der ganze Zeitplan leer – und konnte so automatisch gespeichert werden. Jetzt bleibt der letzte gültige Wert stehen, der Plan bleibt unverändert
+- Zeitplan: Felder, die nach einer Änderung von Start, Ende oder Puffer außerhalb des angezeigten Zeitraums liegen, gingen verloren. Sie bleiben jetzt gespeichert und erscheinen wieder, sobald der Zeitraum sie zeigt (Hinweis beim Verkleinern)
+- Sicherungskopie: Beim Öffnen eines Projekts legt CoolCalc „<Projekt>.json.bak“ an. Sie bleibt, bis Sie selbst „Speichern“ klicken – das automatische Speichern überschreibt sie nicht. So kommt man immer an den zuletzt bewusst gespeicherten Stand
+- Kalkulation: PDF-Anhänge eines Bereichs („PDF +“) gingen verloren, wenn danach nichts anderes geändert wurde – das Projekt galt nicht als geändert, automatisches Speichern und die Nachfrage beim Schließen blieben aus. Jetzt zählt Hinzufügen und Entfernen als Änderung, und die PDF wird schon beim Hinzufügen eingelesen: sie landet in der Projektdatei, auch wenn die Originaldatei vor dem Speichern verschoben wird
+- Updateprüfung in Firmennetzen mit Webfilter (z. B. Zscaler): kam dort mit „HTTP Error 403: Forbidden“, weil raw.githubusercontent.com als „Dateihosting“ gesperrt ist. Die Version wird jetzt über die Release-Seite auf github.com gelesen, der alte Weg bleibt Ersatz. Klappt beides nicht, erklärt die Meldung den Grund und bietet an, die Release-Seite im Browser zu öffnen
+- Anschlüsse „Manuell“ (v. a. Pumpenstation und WRG-Modul) lagen meist zu dicht beieinander, die Punkte überdeckten sich: Der Mindestabstand galt in Zeichnungseinheiten (5 Punkte), die Anschlusspunkte sind aber immer 10 Bildpunkte groß. Jetzt bleiben mindestens 16 Bildpunkte auf dem Bildschirm dazwischen, beim Hineinzoomen darf man enger setzen. Zu eng stehende Kürzel rücken abwechselnd eine Zeile weiter weg
+- Rechtsklick-Menüs in der Zeichnung gingen oft erst beim zweiten Rechtsklick auf: Die Zeichnung holte sich beim Überfahren den Fokus und schloss so das gerade geöffnete Menü sofort wieder. Die Zeichnung nimmt Menüs und Dialogen den Fokus nicht mehr weg, und ein Menü bleibt offen, solange die Maus darauf steht
+
 ## 0.3.5.1 – 25.11.2026
 Neu
 - Katalog nach Kategorien: Artikel aller Shops werden automatisch einem gemeinsamen Kategoriebaum zugeordnet (Ventile, Rohr & Fittinge, Befestigung, Isolierung …) – Material finden, auch wenn man den Artikelnamen nicht kennt. In der Kalkulation über „Kategorien …“ neben „Kältefachhandel“, mit Suche, Shopfilter und Shopvergleich
