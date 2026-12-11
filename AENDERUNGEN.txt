@@ -19,6 +19,17 @@
 # Behoben
 # - ...
 
+## 0.3.6.2 – 11.12.2026
+Neu
+- Preisliste: Rabatt in % je Kategorie (Standard 0 %, 0 bis 100 %, bei gesperrter Kategorie nicht änderbar). Netto-EK = Listenpreis · (1 − Rabatt/100) – genutzt in Kalkulation, Artikelsuche, Rohr-, Isolier- und MSR-Preisen und Formteilen. Die Preisliste zeigt weiter den Listenpreis und zusätzlich die Spalte „Netto (Rabatt)“. Der Rabatt bleibt beim CSV-Import und beim automatischen Einlesen erhalten
+
+Geändert
+- Preisliste: Gleicher Name mit unterschiedlicher Artikelnummer ist jetzt erlaubt – z. B. zwei SAP-Artikel mit demselben Text in einer Kategorie. Als doppelt gilt eine Zeile nur noch, wenn Name UND Artikelnummer gleich sind. Das gilt für „CSV importieren“, das automatische Einlesen aus dem Katalog-Ordner und das Anlegen/Ändern von Hand. Die Suche unterscheidet solche Artikel über „Artikelnummer | Name“
+- Einstellungen → „Katalog“: Beschriftungen stehen über die ganze Breite und werden nicht mehr abgeschnitten; in den Pfadfeldern ist das Ende des Pfads (Datei- bzw. Ordnername) zu sehen
+
+Behoben
+- SAP-Preisliste mit zwei Artikeln gleichen Namens (aber verschiedener Artikelnummer) wurde komplett abgelehnt („… steht in Kategorie … doppelt“) – es wurde gar nichts eingelesen
+
 ## 0.3.6.1 – 11.12.2026
 Behoben
 - Einstellungen → „Katalog“: Für die SAP-Preisliste konnte nur ein Ordner gewählt werden – im Ordner-Dialog waren die CSV-Dateien nicht zu sehen, es wirkte wie die DATANORM-Suche. Neuer Knopf „CSV wählen …“ öffnet einen Dateidialog für CSV-Dateien; eine einzelne CSV-Datei wird wie ein Ordner automatisch eingelesen, sobald sie sich ändert. „Ordner wählen …“ für einen Ordner mit mehreren CSV-Dateien bleibt
