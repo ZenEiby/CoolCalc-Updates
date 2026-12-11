@@ -19,6 +19,10 @@
 # Behoben
 # - ...
 
+## 0.3.6.1 – 11.12.2026
+Behoben
+- Einstellungen → „Katalog“: Für die SAP-Preisliste konnte nur ein Ordner gewählt werden – im Ordner-Dialog waren die CSV-Dateien nicht zu sehen, es wirkte wie die DATANORM-Suche. Neuer Knopf „CSV wählen …“ öffnet einen Dateidialog für CSV-Dateien; eine einzelne CSV-Datei wird wie ein Ordner automatisch eingelesen, sobald sie sich ändert. „Ordner wählen …“ für einen Ordner mit mehreren CSV-Dateien bleibt
+
 ## 0.3.6 – 10.12.2026
 Neu
 - DATANORM und Preisliste automatisch aus Ordnern der Firma: Einstellungen → „Katalog“. Im DATANORM-Ordner je Shop ein Unterordner (Frigotechnik, Schiessl, Hilti …), im Preislisten-Ordner CSV-Dateien. CoolCalc erkennt neue oder geänderte Lieferungen und CSV-Dateien und liest sie ein – beim Start, alle 3 Tage, oder sofort mit „Jetzt prüfen und einlesen“. Neue Unterordner werden als neue Shops angelegt
